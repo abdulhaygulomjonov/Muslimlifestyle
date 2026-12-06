@@ -1,7 +1,7 @@
 /* MuslimLifestyle service worker — safer offline + cache policy */
 'use strict';
 
-const CACHE_VERSION = 'ml-v13';
+const CACHE_VERSION = 'ml-v14';
 const PRECACHE = [
   './',
   './index.html',
@@ -138,7 +138,47 @@ const PRECACHE = [
   './assets/js/block-04.js',
   './assets/js/block-05.js',
   './assets/js/block-06.js',
-  './assets/js/block-07.js'
+  './assets/js/block-07.js',
+  './assets/img/badges/h1.webp',
+  './assets/img/badges/b1.webp',
+  './assets/img/badges/h2.webp',
+  './assets/img/badges/b2.webp',
+  './assets/img/badges/h3.webp',
+  './assets/img/badges/b3.webp',
+  './assets/img/badges/h4.webp',
+  './assets/img/badges/b4.webp',
+  './assets/img/badges/h5.webp',
+  './assets/img/badges/b5.webp',
+  './assets/img/badges/h6.webp',
+  './assets/img/badges/b6.webp',
+  './assets/img/badges/h7.webp',
+  './assets/img/badges/b7.webp',
+  './assets/img/badges/h8.webp',
+  './assets/img/badges/b8.webp',
+  './assets/img/badges/h9.webp',
+  './assets/img/badges/b9.webp',
+  './assets/img/chars/h1.webp',
+  './assets/img/chars/b1.webp',
+  './assets/img/chars/h2.webp',
+  './assets/img/chars/b2.webp',
+  './assets/img/chars/h3.webp',
+  './assets/img/chars/b3.webp',
+  './assets/img/chars/h4.webp',
+  './assets/img/chars/b4.webp',
+  './assets/img/chars/h5.webp',
+  './assets/img/chars/b5.webp',
+  './assets/img/chars/h6.webp',
+  './assets/img/chars/b6.webp',
+  './assets/img/chars/h7.webp',
+  './assets/img/chars/b7.webp',
+  './assets/img/chars/h8.webp',
+  './assets/img/chars/b8.webp',
+  './assets/img/chars/h9.webp',
+  './assets/img/chars/b9.webp',
+  './assets/img/chars/h10.webp',
+  './assets/img/chars/b10.webp',
+  './assets/img/chars/h11.webp',
+  './assets/img/chars/b11.webp'
 ];
 
 self.addEventListener('install', event => {

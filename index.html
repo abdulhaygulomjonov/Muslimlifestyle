@@ -613,6 +613,8 @@ input[type=range]{width:100%;height:30px;padding:0;border:0;background:none;acce
   <button class="ib" id="tbSrch" onclick="tbSearch()" aria-label="Qidirish"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   <button class="ib tbhide" id="hmTopBtn" onclick="hmOpen()" aria-label="Launcher"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M9.5 21v-6h5v6"/></svg></button>
   <button class="ib tbhide" id="calSecretBtn" onclick="openCal()" aria-label="Hijriy/Milodiy taqvim"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+  <button class="ib fkOnly" id="fkTrophyBtn" onclick="fkBadges()" aria-label="Nishonlar"><svg viewBox="0 0 24 24"><path d="M7.5 3.5h9v6.2a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5H4.8a.8.8 0 0 0-.8.9c.2 2.4 1.7 4 4.1 4.4M16.5 5.5h2.7a.8.8 0 0 1 .8.9c-.2 2.4-1.7 4-4.1 4.4" style="fill:none"/><path d="M12 14.2v3.3" style="fill:none"/><path d="M8.3 20.5h7.4M9.3 17.5h5.4v3H9.3z"/></svg></button>
+  <button class="ib fkOnly" id="fkCharBtn" onclick="fkChars()" aria-label="Personajni almashtirish"><img class="fkth" id="fkCharImg" alt=""></button>
  </div>
 </header>
 
@@ -1508,6 +1510,7 @@ function vis(id){var e=$(id);return !!e&&!e.hidden;}
 /* eng yuqori qatlamdan boshlab bitta narsani yopadi. Biror narsa qilsa true, bosh ekranda bo'lsa false */
 function handleBack(){
  try{
+  if(window.fkBackHook&&window.fkBackHook())return true;   /* Fokus: nishonlar / personaj */
   if(window.tleBackHook&&window.tleBackHook())return true;   /* Timeline muharriri */
   if(!vis('lock')&&window.ntBackHook&&window.ntBackHook())return true;   /* Eslatmalar bo'limi */
   if(window.secretBackHook&&window.secretBackHook())return true;   /* yashirin bo'lim: bitta qadam orqaga */
@@ -3954,6 +3957,122 @@ var _pn=window.paintNav;window.paintNav=function(){_pn.apply(this,arguments);try
 function boot(){try{homeV();if(window.TAB==='focus')focusV();if(!D.onb)setTimeout(function(){ST=0;obV();},400);if(D.run)loop();}catch(e){}}
 var _ul=window.unlock;window.unlock=function(){_ul.apply(this,arguments);boot();};
 if(document.body.classList.contains('ready'))boot();
+})();
+</script>
+<style id="fkCss">
+/* ===== Fokus: nishonlar (kubok) va personaj tanlash ===== */
+.fkOnly{display:none}
+body.fkTab .fkOnly{display:grid}
+body.fkTab #hmTopBtn,body.fkTab #calSecretBtn{display:none!important}
+.fkOnly .fkth{width:30px;height:30px;object-fit:contain;display:block;pointer-events:none}
+#fkTrophyBtn svg{fill:currentColor}
+#fkO .calh{margin:-12px -16px 4px}
+#fkO .calh h2{flex:1;min-width:0}
+#fkO .fkcnt{font-size:14px;font-weight:700;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--onac) 18%,transparent);margin-right:4px}
+#fkO .fkhint{margin:10px 2px 0;color:var(--mu);font-size:13.5px;line-height:1.4}
+#fkO .fkbody{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+.fkgh{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.fkgh b{font-size:18px}.fkgh small{color:var(--mu);font-size:13.5px;font-weight:600}
+.fkgr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fkb,.fkc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 10px;border-radius:18px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+.fkb:active,.fkc:active{transform:scale(.97)}
+.fkb b,.fkc b{font-size:12.5px;line-height:1.15;font-weight:700}
+.fkb small{font-size:11px;line-height:1.2;color:var(--mu)}
+.fkb.ok small{color:var(--ac);font-weight:700}
+.fki{display:grid;place-items:center;width:100%;aspect-ratio:1}
+.fki img{max-width:92%;max-height:92%;object-fit:contain;display:block}
+.fkb:not(.ok) .fki img{filter:grayscale(1) brightness(.92);opacity:.36}
+.fkb.ok{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.fkc.on{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac) inset;background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+.fkc.on b::after{content:" ✓";color:var(--ac)}
+.fkmo .fkbig{width:150px;height:150px;object-fit:contain;display:block;margin:0 auto 6px}
+.fkmo .fkbig.lk{filter:grayscale(1) brightness(.92);opacity:.4}
+.fkmo h3{margin:4px 0 6px}.fkmo p{margin:0;color:var(--mu)}
+.fkpr{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin:14px 0 6px}.fkpr i{display:block;height:100%;border-radius:99px;background:var(--ac)}
+.fkmo small{color:var(--mu)}
+/* tanlangan personaj orolda (turgan holda, suvda) */
+.qr.cs .ql{display:none}
+.qr.cs .qb{left:-10%;width:120%;height:94%;object-fit:contain;object-position:50% 100%}
+.qr.cs .qripple.a{left:24%}.qr.cs .qripple.b{left:57%}
+</style>
+<div class="ov top" id="fkO" hidden>
+ <div class="calh"><button class="ib" onclick="fkClose()" aria-label="Orqaga"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="fkT"></h2><span class="fkcnt" id="fkC" hidden></span></div>
+ <div class="fkbody" id="fkB"></div>
+</div>
+<script id="fkJs">
+(function(){
+var IMG='./assets/img/',CK='nd-char';
+var $=function(i){return document.getElementById(i);};
+var COS=['Medalli','Bitiruvchi','Quloqchinli','Sehrgar','Kosmonavt','Qishki','Shoh','Olim','Qahramon','Shifokor','Biznesmen'];
+/* [nomi, sharti, ko'rsatkich, maqsad, birlik] */
+var BD=[
+ ['Birinchi qadam','1 ta fokus seansini tugating','n',1,'seans'],
+ ['Vaqt ustasi','Jami 5 soat fokus qiling','h',5,'soat'],
+ ['Quyoshli seriya','3 kun ketma-ket fokus qiling','str',3,'kun'],
+ ['Oqimda','Bir kunda 2 soat fokus qiling','day',2,'soat'],
+ ['Parvoz','7 kun ketma-ket fokus qiling','str',7,'kun'],
+ ['Kitobxon','25 ta seans tugating','n',25,'seans'],
+ ['G’olib','Jami 50 soat fokus qiling','h',50,'soat'],
+ ['Olmos','Jami 100 soat fokus qiling','h',100,'soat'],
+ ['Kosmos','Jami 200 soat fokus qiling','h',200,'soat']
+];
+function p2(n){return('0'+n).slice(-2);}
+function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());}
+function stats(){var ses=[];try{ses=JSON.parse(localStorage.getItem('nd-v1')||'{}').ses||[];}catch(e){}
+ var min=0,days={};ses.forEach(function(s){var m=+s.m||0;min+=m;var k=dk(new Date(s.t));days[k]=(days[k]||0)+m;});
+ var keys=Object.keys(days).sort(),best=0,str=0,run=0,prev=null;
+ keys.forEach(function(k){if(days[k]>best)best=days[k];var d=new Date(k+'T00:00:00');if(prev&&Math.round((d-prev)/864e5)===1)run++;else run=1;if(run>str)str=run;prev=d;});
+ return{n:ses.length,h:min/60,day:best/60,str:str};}
+function fv(v,b){return b[4]==='soat'?String(Math.floor(v*10)/10):String(Math.floor(v));}
+function sel(){var c='std';try{c=localStorage.getItem(CK)||'std';}catch(e){}return /^(std|[hb]([1-9]|1[01]))$/.test(c)?c:'std';}
+function stdSrc(){var I=window.NDIMG||{};return I['qalb-happy']||I['qalb-idle']||I['qalb-oqiydi']||'';}
+function cSrc(c){return c==='std'?stdSrc():IMG+'chars/'+c+'.webp';}
+function cName(c){if(c==='std')return'Qalb · Standart';var i=+c.slice(1)-1;return(c[0]==='h'?'Qalb · ':'Miya · ')+COS[i];}
+/* --- tepa paneldagi tugmalar --- */
+function paintBtn(){var im=$('fkCharImg');if(im)im.src=cSrc(sel());}
+/* --- orolda ko'rinadigan personaj --- */
+function apply(){var c=sel();Array.prototype.forEach.call(document.querySelectorAll('.qr'),function(q){var b=q.querySelector('.qb');if(!b)return;
+ if(!b.getAttribute('data-o'))b.setAttribute('data-o',b.getAttribute('src')||'');
+ if(c==='std'){q.classList.remove('cs');b.src=b.getAttribute('data-o');b.alt='Qalb kitob o’qiyapti';}
+ else{q.classList.add('cs');b.src=cSrc(c);b.alt=cName(c);}});}
+var _qs=window.qScene;
+if(typeof _qs==='function')window.qScene=function(){var h=_qs.apply(this,arguments),c=sel();if(c==='std')return h;
+ return h.replace('<div class="qr" ','<div class="qr cs" ').replace(/(<img class="qb" src=")[^"]*(" alt=")[^"]*/,'$1'+cSrc(c)+'$2'+cName(c));};
+/* --- nishonlar --- */
+function bTile(set,i,S){var b=BD[i],v=S[b[2]],ok=v>=b[3];
+ return'<button type="button" class="fkb'+(ok?' ok':'')+'" data-s="'+set+'" data-i="'+i+'"><span class="fki"><img src="'+IMG+'badges/'+set+(i+1)+'.webp" alt="" loading="lazy" decoding="async"></span><b>'+b[0]+'</b><small>'+(ok?'Olingan':fv(v,b)+' / '+b[3]+' '+b[4])+'</small></button>';}
+function renderBadges(){var S=stats(),got=0,html='';
+ [['h','Qalb nishonlari'],['b','Miya nishonlari']].forEach(function(g){var n=0,t='';
+  for(var i=0;i<BD.length;i++){if(S[BD[i][2]]>=BD[i][3])n++;t+=bTile(g[0],i,S);}
+  got+=n;html+='<div class="fkgh"><b>'+g[1]+'</b><small>'+n+' / '+BD.length+'</small></div><div class="fkgr">'+t+'</div>';});
+ $('fkB').innerHTML='<p class="fkhint">Fokus seanslari bilan nishonlar ochiladi. Ikkala guruhda ham shartlar bir xil.</p>'+html;
+ var c=$('fkC');c.textContent=got+' / '+(BD.length*2);c.hidden=false;}
+function detail(set,i){var S=stats(),b=BD[i],v=S[b[2]],ok=v>=b[3],pct=Math.min(100,Math.round(v/b[3]*100)),o=document.createElement('div');
+ o.className='ndmo fkmo';
+ o.innerHTML='<div class="ndmc"><img class="fkbig'+(ok?'':' lk')+'" src="'+IMG+'badges/'+set+(i+1)+'.webp" alt=""><h3>'+b[0]+'</h3><p>'+b[1]+'</p><div class="fkpr"><i style="width:'+pct+'%"></i></div><small>'+(ok?'Bu nishon olingan':fv(v,b)+' / '+b[3]+' '+b[4])+'</small><button class="ndb" type="button">Yopish</button></div>';
+ o.addEventListener('click',function(e){if(e.target===o||e.target.closest('button'))o.remove();});document.body.appendChild(o);}
+/* --- personajlar --- */
+function cTile(c,name,cur){return'<button type="button" class="fkc'+(c===cur?' on':'')+'" data-c="'+c+'"><span class="fki"><img src="'+cSrc(c)+'" alt="" loading="lazy" decoding="async"></span><b>'+name+'</b></button>';}
+function renderChars(){var cur=sel(),h=cTile('std','Standart',cur),b='',i;
+ for(i=1;i<=11;i++){h+=cTile('h'+i,COS[i-1],cur);b+=cTile('b'+i,COS[i-1],cur);}
+ $('fkB').innerHTML='<p class="fkhint">Tanlangan personaj Fokus sahifasida orolda ko’rinadi.</p><div class="fkgh"><b>Qalb</b><small>'+12+' ta</small></div><div class="fkgr">'+h+'</div><div class="fkgh"><b>Miya</b><small>11 ta</small></div><div class="fkgr">'+b+'</div>';
+ $('fkC').hidden=true;}
+function setChar(c){try{localStorage.setItem(CK,c);}catch(e){}paintBtn();apply();
+ Array.prototype.forEach.call($('fkB').querySelectorAll('.fkc'),function(t){t.classList.toggle('on',t.getAttribute('data-c')===c);});}
+/* --- ochish / yopish --- */
+function show(t,fn){$('fkT').textContent=t;fn();var o=$('fkO');o.hidden=false;o.scrollTop=0;}
+window.fkBadges=function(){show('Nishonlar',renderBadges);};
+window.fkChars=function(){show('Personaj tanlash',renderChars);};
+window.fkClose=function(){var o=$('fkO');if(o)o.hidden=true;var m=document.querySelectorAll('.fkmo');for(var i=0;i<m.length;i++)m[i].remove();};
+window.fkBackHook=function(){var m=document.querySelector('.fkmo');if(m){m.remove();return true;}var o=$('fkO');if(o&&!o.hidden){o.hidden=true;return true;}return false;};
+$('fkB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-c'))setChar(b.getAttribute('data-c'));
+ else if(b.hasAttribute('data-s'))detail(b.getAttribute('data-s'),+b.getAttribute('data-i'));});
+/* --- Fokus tabida tepa panel tugmalari almashadi --- */
+function tabCls(){try{document.body.classList.toggle('fkTab',window.TAB==='focus');if(window.TAB!=='focus')window.fkClose();}catch(e){}}
+var _pn=window.paintNav;
+if(typeof _pn==='function')window.paintNav=function(){var r=_pn.apply(this,arguments);tabCls();setTimeout(apply,0);return r;};
+tabCls();paintBtn();apply();
 })();
 </script>
 </body></html>
