@@ -1,7 +1,7 @@
 /* MuslimLifestyle service worker — safer offline + cache policy */
 'use strict';
 
-const CACHE_VERSION = 'ml-v9';
+const CACHE_VERSION = 'ml-v11';
 const PRECACHE = [
   './',
   './index.html',
@@ -43,6 +43,9 @@ const PRECACHE = [
   './assets/img/embedded-e11b65e6d30d.webp',
   './assets/img/embedded-e45b83840529.webp',
   './assets/img/embedded-f250340b414a.png',
+  './assets/img/trailer/daraxtlar.webp',
+  './assets/img/trailer/orollar.webp',
+  './assets/img/trailer/bog.webp',
   './assets/img/islands/gulzor.webp',
   './assets/img/islands/gulzor-s.webp',
   './assets/img/islands/sukunat.webp',
