@@ -1377,7 +1377,7 @@ html.pgOn .lock{display:none!important}
 @keyframes lkshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 
 .lkpad{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:14px 22px;margin:10px auto 0}
-.lkpad button{width:72px;height:72px;min-height:0;padding:0;border-radius:50%;font-size:29px;font-weight:500;line-height:1;color:var(--k-tx);background:var(--k-key);border:0;display:grid;place-items:center;box-shadow:none;touch-action:manipulation;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lkpad button{width:72px;height:72px;min-height:0;padding:0;border-radius:50%;font-size:29px;font-weight:500;line-height:1;color:var(--k-tx);background:var(--k-key);border:0;display:grid;place-items:center;box-shadow:none;touch-action:manipulation}
 .lkpad button.alt{background:transparent;color:var(--k-mu);-webkit-backdrop-filter:none;backdrop-filter:none}
 .lkpad button svg{width:27px;height:27px}
 .lkpad button:active{background:var(--k-keyh);transform:scale(.94)}
@@ -4101,7 +4101,7 @@ function detail(set,i){var S=stats(),b=BD[i],v=S[b[2]],ok=v>=b[3],pct=Math.min(1
  o.innerHTML='<div class="ndmc"><img class="fkbig'+(ok?'':' lk')+'" src="'+IMG+'badges/'+set+(i+1)+'.webp" alt=""><h3>'+b[0]+'</h3><p>'+b[1]+'</p><div class="fkpr"><i style="width:'+pct+'%"></i></div><small>'+(ok?'Bu nishon olingan':fv(v,b)+' / '+b[3]+' '+b[4])+'</small><button class="ndb" type="button">Yopish</button></div>';
  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('button'))o.remove();});document.body.appendChild(o);}
 /* --- personajlar --- */
-function cTile(c,name,cur){var k='c:'+c,has=owns(k);return'<button type="button" class="fkc'+(c===cur?' on':'')+(has?'':' lk')+'" data-c="'+c+'">'+(has?'':LOCK)+'<span class="fki"><img src="'+cSrc(c)+'" alt="" decoding="async"></span><b>'+name+'</b>'+(has?'':'<span class="fdp">'+(EARN[c]?EARN[c]+' soat':'<i>★</i>'+OP[+c.slice(1)-1])+'</span>')+'</button>';}
+function cTile(c,name,cur){var k='c:'+c,has=owns(k);return'<button type="button" class="fkc'+(c===cur?' on':'')+(has?'':' lk')+'" data-c="'+c+'">'+(has?'':LOCK)+'<span class="fki"><img src="'+cSrc(c)+'" alt="" loading="lazy" decoding="async"></span><b>'+name+'</b>'+(has?'':'<span class="fdp">'+(EARN[c]?EARN[c]+' soat':'<i>★</i>'+OP[+c.slice(1)-1])+'</span>')+'</button>';}
 function renderChars(){var cur=sel(),h='',i;
  for(i=1;i<=NC;i++){h+=cTile('h'+i,COS[i-1],cur);}
  $('fkB').innerHTML='<p class="fkhint">Tanlangan personaj Fokus sahifasida orolda ko’rinadi.</p><div class="fkgh"><b>Qalb</b><small>'+NC+' ta</small></div><div class="fkgr">'+h+'</div>';
@@ -4135,7 +4135,7 @@ function itemFind(k){var X=window.ndIslX,i,d;
  if(k.slice(0,2)==='i:'){i=+k.slice(2);if(!X||!(i>=0&&i<X.list.length))return null;return{k:k,kind:'i',id:i,name:X.list[i][1],price:IP[i]||0,img:IMG+'islands/'+X.list[i][0]+'-s.webp',big:IMG+'islands/'+X.list[i][0]+'.webp',cls:' dec'};}
  d=dcFind(k);return d?{k:k,kind:'d',id:k,name:d[1],price:d[2],img:dSrc(k),big:dSrc(k),cls:' dec'}:null;}
 function tile2(it,own){var has=own.indexOf(it.k)>=0||owns(it.k);
- return'<button type="button" class="fkd'+(has?' ok':' lk')+'" data-d="'+it.k+'">'+(has?'':LOCK)+'<span class="fdi"><img src="'+it.img+'" alt="" decoding="async"></span><b>'+it.name+'</b>'+(has?'<span class="fdo">Olingan ✓</span>':'<span class="fdp">'+(it.earn?it.earn+' soat':'<i>★</i>'+it.price)+'</span>')+'</button>';}
+ return'<button type="button" class="fkd'+(has?' ok':' lk')+'" data-d="'+it.k+'">'+(has?'':LOCK)+'<span class="fdi"><img src="'+it.img+'" alt="" loading="lazy" decoding="async"></span><b>'+it.name+'</b>'+(has?'<span class="fdo">Olingan ✓</span>':'<span class="fdp">'+(it.earn?it.earn+' soat':'<i>★</i>'+it.price)+'</span>')+'</button>';}
 function dTile(d,own){return tile2(itemFind(d[0]),own);}
 var STABS=[['out','Kiyimlar'],['isl','Orollar'],['dec','Bezaklar'],['pro','Faqat Pro']],
  SHINT={out:'Qalb personajiga yangi kiyimlar sotib oling.',isl:'Fokus orollarini yulduzlarga sotib oling.',dec:'Yulduzlarga bog’ uchun bezaklar sotib oling.',pro:'Bog’ uchun maxsus bezaklar.'};
