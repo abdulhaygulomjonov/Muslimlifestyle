@@ -1,7 +1,7 @@
 /* MuslimLifestyle service worker — safer offline + cache policy */
 'use strict';
 
-const CACHE_VERSION = 'ml-v8';
+const CACHE_VERSION = 'ml-v9';
 const PRECACHE = [
   './',
   './index.html',
