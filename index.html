@@ -586,7 +586,6 @@ input[type=range]{width:100%;height:30px;padding:0;border:0;background:none;acce
 </div>
 <main>
 <section class="view" id="vh">
- <div id="ndHome"></div>
  <header class="hero img">
   <div class="hdth" id="hdth" dir="ltr">
    <span class="hc a" aria-hidden="true"></span><span class="hc b" aria-hidden="true"></span><span class="hc c" aria-hidden="true"></span><span class="hc d" aria-hidden="true"></span>
@@ -3667,6 +3666,50 @@ window.qScene=function(k){var p=QP[k]||QP.gulzor,I=window.NDIMG||{};
  return'<div class="qrs"><div class="qr" style="left:'+p[0]+'%;top:'+p[1]+'%;width:'+p[2]+'%;--wt:'+p[3]+'"><i class="ql a"></i><i class="ql b"></i><img class="qb" src="'+(I['qalb-oqiydi']||I['qalb-read']||'')+'" alt="Qalb kitob o’qiyapti" draggable="false"><i class="qw"></i><i class="qripple a"></i><i class="qripple b"></i></div></div>';};
 })();
 </script>
+<style id="ndNewHome">
+.ndseg{display:flex;gap:6px;padding:4px;border-radius:99px;background:var(--card);border:1px solid var(--bd);margin:8px 0 12px}
+.ndseg button{flex:1;min-height:42px;border-radius:99px;border:0;background:transparent;color:var(--mu);font-weight:700;font-size:15px}
+.ndseg button.on{background:var(--ac);color:var(--onac)}
+.ndpanel{padding-bottom:230px}
+.ndtr{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:18px;margin:0 0 10px;border:1px solid var(--bd)}
+.ndfhs{display:grid;place-items:center;padding:2px 0 0;min-height:120px}
+.ndtree.ndtbig{width:min(150px,42vw);margin:0 auto}
+.ndisn.c{align-items:center;text-align:center;margin:6px 0 10px}
+.ndsp div.nxt{outline:1.5px solid var(--ac);outline-offset:-1.5px}
+.ndisw2{position:relative;width:min(196px,54vw);aspect-ratio:1;margin:4px auto 0}
+.ndisw2 .ndisl{width:100%;display:block}
+.ndisg.h{position:relative}
+.ndgo{position:fixed;left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:26px;pointer-events:none;background:linear-gradient(to bottom,rgba(12,18,30,0),var(--bg) 34px)}
+.ndgo>*{pointer-events:auto}
+.ndpl{display:flex;gap:8px;max-width:92vw}
+.ndpill{min-height:34px;max-width:60vw;padding:0 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ndstart{width:122px;height:122px;border-radius:50%;border:0;background:var(--ac);color:var(--onac);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 8px 24px rgba(0,0,0,.38),0 0 0 6px rgba(217,145,90,.2);font-size:17px;font-weight:800;letter-spacing:.01em}
+.ndstart:active{transform:scale(.97)}
+.ndstart .ndsth{width:58px;height:58px;object-fit:contain;font-size:40px;line-height:58px;text-align:center}
+.ndsh{max-height:82vh;overflow:auto;text-align:left}.ndsh h3{margin:0 0 12px;text-align:center}
+.ndtk.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.ndtkr{display:flex;gap:8px;align-items:stretch}.ndtkr .ndtk{flex:1;min-width:0;padding-right:14px}
+.ndgear{width:48px;border-radius:16px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:22px;font-weight:800}
+.ndsh .ndchs{justify-content:flex-start}
+.ndtl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 10px}
+.ndtile{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;border:1px solid var(--bd);background:linear-gradient(160deg,#1d2b44,#0f1726);padding:0;color:var(--tx)}
+.ndtile .ndtf{position:absolute;left:12%;top:6%;width:76%;height:68%;margin:0;object-fit:contain}
+.ndtile .ndtb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ndtile span{position:absolute;left:0;right:0;bottom:0;padding:18px 4px 8px;font-weight:800;font-size:13.5px;text-align:center;color:#F1DFCB;background:linear-gradient(transparent,rgba(8,12,20,.88))}
+.ndtile:active{transform:scale(.97)}
+.ndsh2{display:flex;align-items:center;gap:10px;margin:8px 0 10px}.ndsh2 b{font-size:20px}
+.ndsh2 .ndrb{width:44px;height:44px;flex:0 0 auto}
+.ndpanel.s{padding-bottom:12px}
+.ndsp .ndsb{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--bg,transparent);border-radius:12px;padding:6px 2px;border:1.5px solid var(--bd);color:var(--tx)}
+.ndsp .ndsb.on,.ndg.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.ndisw2.hm{width:min(250px,68vw);margin-top:30px}
+.ndstart{width:min(340px,calc(100vw - 40px));height:64px;border-radius:20px;flex-direction:row;gap:12px;font-size:19px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.ndstart .ndsth{width:44px;height:44px;font-size:32px;line-height:44px}
+.ndgo{gap:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.ndisw2.hm{width:min(270px,72vw);margin-top:34px}
+.ndstart{display:block;height:50px;margin:26px auto 0;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.35);border-radius:18px}
+.ndgo{padding-top:0;background:none}
+</style>
 <script id="ndjs">(function(){
 var K='nd-v1',NAME='Qalb',TREES=['Hurmo palmasi','Zaytun','Anor','Anjir','Uzum','Sidra'],SP=['hurmo','zaytun','anor','anjir','uzum','sidra'],TH=[0,.5,2,5,10,20,35,55,80,110,150,200,255,310,365],HUE=[0,70,-35,25,-90,45];
 var D0={isl:0,name:'',goal:'',daily:120,at:'19:00',onb:0,ses:[],strict:0,len:25,brk:5,run:null,tasks:[]};var CUR=null,lastTab=null;
@@ -3685,7 +3728,7 @@ window.ndFb=function(e){var s=document.createElement('span');s.className='ndi nd
 function im(n,fb,c,st){return'<img class="ndi '+(c||'')+'" data-c="'+(c||'')+'" data-fb="'+fb+'" src="'+((window.NDIMG&&window.NDIMG[n])||'img/'+n+'.png')+'" alt="" '+(st?'style="'+st+'" ':'')+'onerror="ndFb(this)">';}
 function mas(pose,c){return im('qalb-'+pose,'🫀',c||'');}
 function spOf(x){return x&&x.s!=null?x.s:Math.floor(x.t/60000)%6;}
-function nxSp(){if(D.nx==null||D.nx<0||D.nx>5){D.nx=Math.floor(Math.random()*6);sv();}return D.nx;}
+function nxSp(){if(D.ts>=0&&D.ts<=5)return D.ts;if(D.nx==null||D.nx<0||D.nx>5){D.nx=Math.floor(Math.random()*6);sv();}return D.nx;}
 function tpath(i,st){return'./assets/img/trees/'+SP[i]+'-'+st+'.webp';}
 function tpre(i){for(var k=1;k<=10;k++){(new Image()).src=tpath(i,k);}}
 function treeImg(i,st,c){return'<img class="ndi ndtree '+(c||'')+'" data-sp="'+i+'" data-st="'+st+'" src="'+tpath(i,st)+'" alt="" onerror="ndTF(this)">';}
@@ -3737,17 +3780,55 @@ function focusV(){var v=g('vfo');if(!v)return;
  if(D.run){CUR=D.run.k||null;return timerV(v);}
  if(CUR&&task(CUR))return timerV(v);
  CUR=null;return homeF(v);}
-/* ---- Fokus: Bosh qism (vazifalar ro'yxati) ---- */
-function homeF(v){var f=info(),td=dmin(dk()),w=week(),mx=Math.max.apply(null,w.map(function(x){return x.m;}).concat([60])),ts=D.ses.filter(function(s){return dk(new Date(s.t))===dk();}),T=D.tasks||[];
- var list=T.length?T.map(function(t){var m=tmin(t.id),c=tcnt(t.id);return'<button class="ndtk" onclick="ndOpen(\''+t.id+'\')"><span class="ndtkn">'+esc(t.n)+'</span><small>'+(c?fmt(m)+' · '+c+' seans':'Hali boshlanmagan')+'</small><span class="ndtka">›</span></button>';}).join(''):'<small>Hali vazifa yo’q. Birinchi vazifangizni qo’shing.</small>';
- var lv=D.run?(function(){var r=D.run,t=task(r.k);return '<button type="button" class="ndcard ndlive" onclick="ndOpen()"><span><b>'+(r.brk?'Tanaffus':'Fokus davom etmoqda')+'</b><small>'+esc(t?t.n:'Isinish')+'</small></span><b class="ndLt">'+mmss(left())+'</b><span class="ndtka">›</span></button>';})():'';
- v.innerHTML=lv+'<div class="ndcard ndhm"><div class="ndrow">'+mas(td>=D.daily?'cheer':(td?'happy':(!D.ses.length?'sleep':'idle')),'ndmh')+'<div><b>'+(D.name?'Salom, '+esc(D.name)+'!':'Salom!')+'</b><small>Bugun '+fmt(td)+' / '+fmt(D.daily)+'</small></div></div><div class="ndbar"><i style="width:'+Math.min(100,Math.round(td/D.daily*100))+'%"></i></div></div>'
- +'<div class="ndcards"><div><b>'+fmt(td)+'</b><small>Bugun</small></div><div><b>'+streak()+'</b><small>Seriya (kun)</small></div><div><b>'+(Math.round(f.h*10)/10)+'</b><small>Jami soat</small></div></div>'
- +'<div class="ndcard"><div class="ndhd"><b>Vazifalar</b><button class="ndb sm" onclick="ndAdd()">+ Vazifa qo’shish</button></div><div class="ndtks">'+list+'</div></div>'
- +'<div class="ndcard" id="ndIs">'+islCard()+'</div>'
- +'<div class="ndcard"><b>Haftalik fokus</b><div class="ndwk">'+w.map(function(x){return'<div><i style="height:'+Math.max(4,x.m/mx*70)+'px"></i><small>'+x.l+'</small></div>';}).join('')+'</div></div>'
- +'<div class="ndcard" id="ndGd">'+gdHTML()+'</div>';
+/* ---- Fokus: Bosh qism (Daraxtlar / Orollar / Bog' + Boshlash) ---- */
+var FT=[['t','Daraxtlar'],['i','Orollar'],['g','Bog’']];
+function ftab(){return D.ftab==='i'||D.ftab==='g'?D.ftab:'t';}
+function trBan(n){return'<img class="ndtr" src="./assets/img/trailer/'+n+'.webp" alt="" loading="lazy" onerror="this.remove()">';}
+function panT(){var cnt=[0,0,0,0,0,0],nx=nxSp(),rnd=!(D.ts>=0&&D.ts<=5);D.ses.forEach(function(x){cnt[spOf(x)]++;});
+ return'<div class="ndcard"><div class="ndhd"><b>Daraxt tanlang</b><small>'+D.ses.length+' ta o’sgan</small></div><div class="ndfhs">'+treeImg(nx,10,'ndtbig')+'</div><div class="ndisn c"><b>'+TREES[nx]+'</b><small>'+(rnd?'Hozir tasodifiy — o’zingiz tanlashingiz mumkin':'Keyingi seansda shu daraxt o’sadi')+'</small></div><div class="ndsp">'+SP.map(function(_,i){return'<button type="button" class="ndsb'+(!rnd&&i===D.ts?' on':'')+'" onclick="ndTs('+i+')">'+treeImg(i,10,'xs')+'<b>'+cnt[i]+'</b><small>'+TREES[i]+'</small></button>';}).join('')+'</div><button type="button" class="ndg'+(rnd?' on':'')+'" onclick="ndTs(-1)">Tasodifiy daraxt</button></div>';}
+window.ndTs=function(i){if(D.run)return;D.ts=i>=0?i:null;if(i<0)D.nx=null;sv();focusV();};
+function panI(){var i=islI();
+ return '<div class="ndcard"><div class="ndhd"><b>Orollar</b><small>'+(i+1)+' / '+ISL.length+'</small></div><div class="ndisw2">'+islImg()+qScene(ISL[i][0])+'</div><div class="ndisn c"><b>'+esc(ISL[i][1])+'</b><small>'+esc(ISL[i][2])+'</small></div>'+islPick(1)+'</div>';}
+function panG(f,w,mx,td){
+ return '<div class="ndcards"><div><b>'+fmt(td)+'</b><small>Bugun</small></div><div><b>'+streak()+'</b><small>Seriya (kun)</small></div><div><b>'+(Math.round(f.h*10)/10)+'</b><small>Jami soat</small></div></div>'
+ +'<div class="ndcard" id="ndGd">'+gdHTML()+'</div>'
+ +'<div class="ndcard"><b>Haftalik fokus</b><div class="ndwk">'+w.map(function(x){return'<div><i style="height:'+Math.max(4,x.m/mx*70)+'px"></i><small>'+x.l+'</small></div>';}).join('')+'</div></div>';}
+var BC={gulzor:['#7BC24A','#3E8E3A','#0B1A0C'],sukunat:['#2FB5A0','#1B7F76','#031A18'],samo:['#7C6CF0','#4B3FB8','#FFFFFF'],chogh:['#F2C14E','#C98A1B','#2A1A00'],shimol:['#3CD2C0','#2A7FB5','#031A22'],pari:['#7FB6F0','#5A7FD8','#071428'],sakura:['#F4A6C4','#D9729B','#2A0A18'],billur:['#B07CF0','#7A4CC4','#FFFFFF'],asal:['#F0B63A','#D18A12','#2A1800'],qirov:['#A9DCF2','#6FB3DA','#06202E'],xazon:['#E0902E','#B4601A','#2A1100'],yomgir:['#6FA8B8','#3F7585','#04161C']};
+function bcol(k){var c=BC[k]||BC.samo;return'background:linear-gradient(135deg,'+c[0]+','+c[1]+');color:'+c[2]+';';}
+var FSEC=null;
+function tile(k,t,fb){return'<button type="button" class="ndtile" onclick="ndFs(\''+k+'\')">'+fb+'<img class="ndtb" src="./assets/img/trailer/'+({t:'daraxtlar',i:'orollar',g:'bog'}[k])+'.webp" alt="" loading="lazy" onerror="this.remove()"><span>'+t+'</span></button>';}
+function homeF(v){var f=info(),td=dmin(dk()),w=week(),mx=Math.max.apply(null,w.map(function(x){return x.m;}).concat([60])),tk=task(D.sel),i=islI();
+ if(D.sel&&!tk){D.sel=null;sv();}
+ var lv=D.run?(function(){var r=D.run,t2=task(r.k);return '<button type="button" class="ndcard ndlive" onclick="ndOpen()"><span><b>'+(r.brk?'Tanaffus':'Fokus davom etmoqda')+'</b><small>'+esc(t2?t2.n:'Isinish')+'</small></span><b class="ndLt">'+mmss(left())+'</b><span class="ndtka">›</span></button>';})():'';
+ var top,TT={t:'Daraxtlar',i:'Orollar',g:'Bog’'};
+ if(FSEC){top='<div class="ndsh2"><button type="button" class="ndrb sm" onclick="ndFs(null)" aria-label="Orqaga">←</button><b>'+TT[FSEC]+'</b></div><div class="ndpanel s">'+(FSEC==='i'?panI():FSEC==='g'?panG(f,w,mx,td):panT())+'</div>';}
+ else{top='<div class="ndtl">'+tile('t','Daraxtlar','<img class="ndi ndtf ndtree" data-sp="'+nxSp()+'" data-st="10" src="'+tpath(nxSp(),10)+'" alt="">')+tile('i','Orollar','<img class="ndi ndtf" src="'+islSrc(i,1)+'" alt="">')+tile('g','Bog’','<img class="ndi ndtf ndtree" data-sp="'+lastSp()+'" data-st="10" src="'+tpath(lastSp(),10)+'" alt="">')+'</div>'
+  +'<div class="ndpanel"><div class="ndisw2 hm">'+islImg()+qScene(ISL[i][0])+'</div><button type="button" class="ndstart" style="'+bcol(ISL[i][0])+'" onclick="ndGo()">'+(D.run?'Davom etish':'Boshlash')+'</button></div>';}
+ var pose=td>=D.daily?'cheer':(td?'happy':(!D.ses.length?'sleep':'idle'));
+ var pills=D.run?'':'<div class="ndpl"><button type="button" class="ndpill" onclick="ndTaskSheet()">Vazifa: '+esc(tk?tk.n:'yo’q')+' ▾</button><button type="button" class="ndpill" onclick="ndLenSheet()">'+D.len+' daq ▾</button></div>';
+ v.innerHTML=lv+top+(FSEC?'':'<div class="ndgo">'+pills+'</div>');
+ var sc=v.querySelector('.ndisg.h .ndisb.on');if(sc){var pp=sc.parentNode;pp.scrollLeft=sc.offsetLeft-(pp.clientWidth-sc.clientWidth)/2;}
  ndWc=null;}
+window.ndFs=function(x){FSEC=x;focusV();window.scrollTo(0,0);};
+window.ndGo=function(){if(D.run){NDL=0;focusV();return;}CUR=(D.sel&&task(D.sel))?D.sel:null;start(D.len,0);};
+window.ndTaskSheet=function(){var T=D.tasks||[],o=document.createElement('div');o.className='ndmo';
+ var rows='<button type="button" class="ndtk'+(D.sel?'':' on')+'" data-s=""><span class="ndtkn">Vazifasiz</span><small>Umumiy fokus</small></button>'+T.map(function(t){var c=tcnt(t.id);return'<div class="ndtkr"><button type="button" class="ndtk'+(D.sel===t.id?' on':'')+'" data-s="'+t.id+'"><span class="ndtkn">'+esc(t.n)+'</span><small>'+(c?fmt(tmin(t.id))+' · '+c+' seans':'Hali boshlanmagan')+'</small></button><button type="button" class="ndgear" data-o="'+t.id+'" aria-label="Vazifa sozlamalari">⋯</button></div>';}).join('');
+ o.innerHTML='<div class="ndmc ndsh"><h3>Vazifa tanlang</h3><div class="ndtks">'+rows+'</div><button type="button" class="ndb" data-a="1">+ Vazifa qo’shish</button><button type="button" class="ndg" data-x="1">Yopish</button></div>';
+ o.addEventListener('click',function(e){var b=e.target.closest('button');if(!b){if(e.target===o)o.remove();return;}
+  if(b.hasAttribute('data-s')){D.sel=b.getAttribute('data-s')||null;sv();o.remove();focusV();}
+  else if(b.hasAttribute('data-o')){o.remove();ndOpen(b.getAttribute('data-o'));}
+  else if(b.hasAttribute('data-a')){o.remove();ndAsk('Yangi vazifa','','Qo’shish',function(n){var id='t'+Date.now().toString(36);D.tasks.push({id:id,n:n});D.sel=id;sv();focusV();});}
+  else o.remove();});
+ document.body.appendChild(o);};
+window.ndLenSheet=function(){var o=document.createElement('div'),L=[[25,5],[50,10]];o.className='ndmo';
+ var c=L.map(function(l){return'<button type="button" class="ndch'+(D.len===l[0]&&!D.cus?' on':'')+'" data-l="'+l[0]+'" data-b="'+l[1]+'">'+l[0]+' · '+l[1]+'</button>';}).join('')+'<button type="button" class="ndch'+(D.cus?' on':'')+'" data-c="1">Maxsus'+(D.cus?' · '+D.len:'')+'</button>';
+ o.innerHTML='<div class="ndmc ndsh"><h3>Fokus vaqti</h3><div class="ndchs w">'+c+'</div><small>Fokus · tanaffus (daqiqa)</small><label class="ndst"><input type="checkbox" id="ndStr" '+(D.strict?'checked':'')+'> Qat’iy rejim — ilovadan chiqsangiz seans yo’qoladi</label><button type="button" class="ndg" data-x="1">Yopish</button></div>';
+ o.addEventListener('click',function(e){if(e.target===o){o.remove();return;}var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-l')){o.remove();ndLen(+b.getAttribute('data-l'),+b.getAttribute('data-b'));}
+  else if(b.hasAttribute('data-c')){o.remove();ndCus();}
+  else o.remove();});
+ o.addEventListener('change',function(e){if(e.target.id==='ndStr')ndStrict(e.target.checked);});
+ document.body.appendChild(o);};
 /* ---- Fokus: vazifa ichida (boshlash -> vaqt hisoblanadi) ---- */
 function timerV(v){var r=D.run,run=!!r,t=task(CUR),nm=t?t.n:(run?'Isinish':'Vazifa'),sec=run?left():D.len*60,tot=run?r.tot:D.len*60;
  var lens=[[25,5],[50,10]],lc=lens.map(function(l){return'<button class="ndch'+(D.len===l[0]&&!D.cus?' on':'')+'" '+(run?'disabled ':'')+'onclick="ndLen('+l[0]+','+l[1]+')">'+l[0]+' · '+l[1]+'</button>';}).join('')+'<button class="ndch'+(D.cus?' on':'')+'" '+(run?'disabled ':'')+'onclick="ndCus()">Maxsus</button>';
@@ -3779,8 +3860,7 @@ window.ndPause=function(){var r=D.run;if(!r)return;if(r.p==null)r.p=left();else{
 window.ndPlus=function(){var r=D.run;if(!r)return;if(r.p!=null)r.p+=300;else r.end+=300000;r.tot+=300;if(!r.brk)r.m+=5;sv();tick();};
 window.ndStop=function(){if(confirm('Seansni to’xtatasizmi? Daraxt o’smaydi.')){D.run=null;sv();focusV();}};
 /* ---- Bosh sahifa kartasi ---- */
-function homeV(){var h=g('ndHome');if(!h)return;var f=info(),td=dmin(dk()),pct=Math.min(100,Math.round(td/D.daily*100)),nw=!D.ses.length;
- h.innerHTML='<div class="ndcard ndhm"><div class="ndrow">'+mas(td>=D.daily?'cheer':(td?'happy':(nw?'sleep':'idle')),'ndmh')+'<div><b>'+(D.name?'Salom, '+esc(D.name)+'!':'Salom!')+'</b><small>'+(nw?'Birinchi daraxtingizni eking — 10 daqiqa yetadi':'Bog’ingizda '+D.ses.length+' ta daraxt')+'</small></div><button class="ndb sm" onclick="showTab(\'focus\')">▶ Fokus</button></div><div class="ndbar"><i style="width:'+pct+'%"></i></div><small>Bugun '+fmt(td)+' / '+fmt(D.daily)+' · seriya '+streak()+' kun</small></div>';}
+function homeV(){}
 function paint(){homeV();if(window.TAB==='focus')focusV();}
 /* ---- Onboarding ---- */
 var ST=0,ob;
