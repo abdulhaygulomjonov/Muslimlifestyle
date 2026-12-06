@@ -364,7 +364,7 @@ img{-webkit-user-drag:none}
 .gsc{touch-action:pan-x pan-y;overscroll-behavior:contain}
 .gz{position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:99;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:12px 26px;font-size:24px;font-weight:600;box-shadow:0 6px 20px rgba(80,48,29,.25);opacity:0;pointer-events:none;transition:opacity .2s}
 .gz.on{opacity:1}
-.gsc{overflow:auto;max-height:calc(100dvh - 330px);min-height:200px;border:1px solid var(--bd);border-radius:18px;background:var(--card);-webkit-overflow-scrolling:touch}
+.gsc{overflow-anchor:none;overflow:auto;max-height:calc(100dvh - 330px);min-height:200px;border:1px solid var(--bd);border-radius:18px;background:var(--card);-webkit-overflow-scrolling:touch}
 .gt2{border-collapse:separate;border-spacing:0;font-size:15px;table-layout:fixed}
 .gt2 th,.gt2 td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:0 4px;height:46px;white-space:nowrap;text-align:center;background:var(--card);overflow:hidden;text-overflow:ellipsis}
 .gt2.cp th,.gt2.cp td{height:34px}
@@ -2300,7 +2300,7 @@ textarea#cx_op{width:100%;min-height:110px}
 .gsgb i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-width:2px}
 .gsgl{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
 /* belgi kataklarini markazlash (tor ustunlarda ham) */
-.gt2 td:has(>input[type=checkbox]){padding:0;text-align:center}
+.gt2 td.ck{padding:0;text-align:center}
 .gt2 input[type=checkbox]{display:grid;place-items:center;margin:0 auto;width:min(22px,calc(100% - 4px));height:auto;aspect-ratio:1;min-width:8px}
 .gt2 td[data-al=l]>input[type=checkbox]{margin:0 auto 0 4px}
 .gt2 td[data-al=r]>input[type=checkbox]{margin:0 4px 0 auto}
@@ -3803,8 +3803,9 @@ function islImg(){var i=islI();islPre(i);var ok=islReady(i);return'<img class="n
 function islWarm(){var c=islI(),k=0;[c,c+1,c-1].forEach(function(i){islPre(i);});for(var j=0;j<ISL.length;j++){(function(j){setTimeout(function(){islPre(j);},1500+(k++)*400);})(j);}}
 setTimeout(islWarm,2500);
 window.ndIF=function(e){if(e.dataset.fb2){ndFb(e);return;}e.dataset.fb2=1;var u=window.NDIMG&&window.NDIMG.island;if(u)e.src=u;else ndFb(e);};
-function islPick(h){var c=islI();return'<div class="ndisg'+(h?' h':'')+'">'+ISL.map(function(x,i){return'<button type="button" class="ndisb'+(i===c?' on':'')+'" onclick="ndIsl('+i+')" aria-label="'+esc(x[1])+'"><img class="ndisth" src="'+islSrc(i,1)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+esc(x[1])+'</span></button>';}).join('')+'</div>';}
-window.ndIsl=function(i){if(D.run)return;D.isl=i;sv();islPre(i);islPre(i+1);islPre(i-1);var e=g('ndIs');if(e)e.innerHTML=islCard();var im2=document.querySelector('#ndR .ndisl');if(im2)im2.outerHTML=islImg();try{homeV();}catch(_){}focusV();};
+function islPick(h){var c=islI();return'<div class="ndisg'+(h?' h':'')+'">'+ISL.map(function(x,i){return'<button type="button" class="ndisb'+(i===c?' on':'')+((window.shopOwns&&!window.shopOwns('i:'+i))?' lk':'')+'" onclick="ndIsl('+i+')" aria-label="'+esc(x[1])+'"><img class="ndisth" src="'+islSrc(i,1)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+esc(x[1])+'</span></button>';}).join('')+'</div>';}
+window.ndIsl=function(i){if(D.run)return;if(window.shopGate&&!window.shopGate('i',i))return;D.isl=i;sv();islPre(i);islPre(i+1);islPre(i-1);var e=g('ndIs');if(e)e.innerHTML=islCard();var im2=document.querySelector('#ndR .ndisl');if(im2)im2.outerHTML=islImg();try{homeV();}catch(_){}focusV();};
+window.ndIslX={list:ISL,cur:islI};
 function islCard(){var i=islI();return'<div class="ndhd"><b>Orollar</b><small>'+(i+1)+' / '+ISL.length+'</small></div><div class="ndisn"><b>'+esc(ISL[i][1])+'</b><small>'+esc(ISL[i][2])+'</small></div>'+islPick();}
 /* ---- Bog' (davrlar bo'yicha) ---- */
 var GPS=[['d','Bugun'],['w','Hafta'],['m','Oy'],['y','Yil'],['a','Butun davr']];
@@ -3959,6 +3960,8 @@ body.fkTab #hmTopBtn,body.fkTab #calSecretBtn{display:none!important}
 .fkgh{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
 .fkgh b{font-size:18px}.fkgh small{color:var(--mu);font-size:13.5px;font-weight:600}
 .fkgr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#fkO{overscroll-behavior:contain}
+.fkd{contain:layout paint style}
 .fkb,.fkc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 6px 10px;border-radius:18px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
 .fkb:active,.fkc:active{transform:scale(.97)}
 .fkb b,.fkc b{font-size:12.5px;line-height:1.15;font-weight:700}
@@ -3985,13 +3988,15 @@ body.fkTab #hmTopBtn,body.fkTab #calSecretBtn{display:none!important}
 .fkt.on b::after{content:" ✓";color:var(--ac)}
 .fkmo .fksbig{width:96px;height:96px;border-radius:50%;margin:6px auto 12px;display:block}
 .fkst{display:flex;gap:4px;background:var(--bd);border-radius:99px;padding:4px;margin:12px 0 4px}
-.fkst button{flex:1;border:0;background:transparent;color:var(--mu);font-weight:700;font-size:14.5px;padding:10px 8px;border-radius:99px;min-height:0}
+.fkst button{flex:1;border:0;background:transparent;color:var(--mu);font-weight:700;font-size:13.5px;padding:10px 4px;border-radius:99px;min-height:0;white-space:nowrap}
 .fkst button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .fkd{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 10px;border-radius:18px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
 .fkd:active{transform:scale(.97)}
 .fkd .fdi{display:grid;place-items:center;width:100%;aspect-ratio:1}
 .fkd .fdi img{max-width:88%;max-height:88%;object-fit:contain;display:block}
-.fkd.lk .fdi img{filter:saturate(.5);opacity:.62}
+.fkd.lk .fdi img{opacity:.55}
+.fkc{position:relative}.fkc .fdl{position:absolute;top:8px;right:8px;width:15px;height:15px;opacity:.5;fill:currentColor}.fkc.lk .fki img{opacity:.55}.fkc .fdp{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--gold) 26%,var(--card));padding:2px 8px;border-radius:8px}.fkc .fdp i{font-style:normal;color:var(--gold)}
+.ndisb.lk{position:relative}.ndisb.lk .ndisth{opacity:.5}.ndisb.lk::after{content:"🔒";position:absolute;top:2px;right:3px;font-size:11px}
 .fkd b{font-size:12.5px;line-height:1.15;font-weight:700}
 .fkd .fdp{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--gold) 26%,var(--card));padding:3px 9px;border-radius:8px}
 .fkd .fdp i,.fkcnt i{font-style:normal;color:var(--gold)}
@@ -4095,18 +4100,24 @@ function detail(set,i){var S=stats(),b=BD[i],v=S[b[2]],ok=v>=b[3],pct=Math.min(1
  o.innerHTML='<div class="ndmc"><img class="fkbig'+(ok?'':' lk')+'" src="'+IMG+'badges/'+set+(i+1)+'.webp" alt=""><h3>'+b[0]+'</h3><p>'+b[1]+'</p><div class="fkpr"><i style="width:'+pct+'%"></i></div><small>'+(ok?'Bu nishon olingan':fv(v,b)+' / '+b[3]+' '+b[4])+'</small><button class="ndb" type="button">Yopish</button></div>';
  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('button'))o.remove();});document.body.appendChild(o);}
 /* --- personajlar --- */
-function cTile(c,name,cur){return'<button type="button" class="fkc'+(c===cur?' on':'')+'" data-c="'+c+'"><span class="fki"><img src="'+cSrc(c)+'" alt="" loading="lazy" decoding="async"></span><b>'+name+'</b></button>';}
+function cTile(c,name,cur){var k='c:'+c,has=owns(k);return'<button type="button" class="fkc'+(c===cur?' on':'')+(has?'':' lk')+'" data-c="'+c+'">'+(has?'':LOCK)+'<span class="fki"><img src="'+cSrc(c)+'" alt="" decoding="async"></span><b>'+name+'</b>'+(has?'':'<span class="fdp"><i>★</i>'+OP[+c.slice(1)-1]+'</span>')+'</button>';}
 function renderChars(){var cur=sel(),h='',i;
  for(i=1;i<=11;i++){h+=cTile('h'+i,COS[i-1],cur);}
  $('fkB').innerHTML='<p class="fkhint">Tanlangan personaj Fokus sahifasida orolda ko’rinadi.</p><div class="fkgh"><b>Qalb</b><small>11 ta</small></div><div class="fkgr">'+h+'</div>';
  $('fkC').hidden=true;}
-function setChar(c){try{localStorage.setItem(CK,c);}catch(e){}paintBtn();apply();
+function setChar(c){if(!owns('c:'+c))return;try{localStorage.setItem(CK,c);}catch(e){}paintBtn();apply();
  Array.prototype.forEach.call($('fkB').querySelectorAll('.fkc'),function(t){t.classList.toggle('on',t.getAttribute('data-c')===c);});}
 /* --- do’kon: bog’ dekorlari (yulduz = 1 daqiqa fokus) --- */
-var SK='nd-shop',SHT='dec';
+var SK='nd-shop',SHT='out';
+/* kiyimlar (11) va orollar (12) narxi, yulduzda. Birinchisi (Medalli / Bahoriy gulzor) bepul. */
+var OP=[0,250,250,300,350,350,400,450,500,500,600],IP=[0,300,350,400,450,450,500,550,600,600,650,700];
 var DC=[['d01','Kumgan',400],['d02','Anor savati',400],['d03','Lola gulzori',450],['d04','Kosa va xurmo',450],['d05','Choynak va piyolalar',500],['d06','Rishton guldoni',500],['d07','Fonus',550],['d08','Qush sadaqasi',550],['d09','Uxlayotgan mushuk',600],
  ['d10','Sabil',650],['d11','Rehal va kitob',700],['d12','Janamoz',700],['d13','Chigir',750],['d14','Uzum shiyponi',800],['d15','Yog’och ko’prik',800],['d16','Tandir',850],['d17','Samovar',850],['d18','Astrolyabiya',900],['d19','Dasturxon',900],['d20','Hamak',950],
  ['d21','Hovuz va favvora',1000],['d22','Ganch darvoza',1100],['d23','Hilol va yulduz',1200],['d24','Tapchan',1300],['d25','Gumbazli ayvon',1500],['d26','Nur favvorasi',2000,1],['d27','Tovus',2500,1]];
+function warmDecor(){if(warmDecor.d)return;warmDecor.d=1;var U=DC.map(function(d){return dSrc(d[0]);}),X=window.ndIslX,i;
+ for(i=1;i<=COS.length;i++)U.push(cSrc('h'+i));if(X)X.list.forEach(function(x){U.push(IMG+'islands/'+x[0]+'-s.webp');});
+ U.forEach(function(u,j){setTimeout(function(){try{var im=new Image();im.decoding='async';im.src=u;if(im.decode)im.decode().catch(function(){});}catch(e){}},j*40);});}
+setTimeout(warmDecor,2500);
 function dcFind(id){for(var i=0;i<DC.length;i++)if(DC[i][0]===id)return DC[i];return null;}
 function dSrc(id){return IMG+'decor/'+id+'.webp';}
 function shopGet(){var o={own:[],spent:0};try{var j=JSON.parse(localStorage.getItem(SK)||'{}');if(j.own&&j.own.length)o.own=j.own;o.spent=+j.spent||0;}catch(e){}return o;}
@@ -4114,24 +4125,39 @@ function shopSave(o){try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
 function earned(){var m=0;try{(JSON.parse(localStorage.getItem('nd-v1')||'{}').ses||[]).forEach(function(s){m+=+s.m||0;});}catch(e){}return Math.floor(m);}
 function bal(){return Math.max(0,earned()-shopGet().spent);}
 var LOCK='<svg class="fdl" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
-function dTile(d,own){var has=own.indexOf(d[0])>=0;
- return'<button type="button" class="fkd'+(has?' ok':' lk')+'" data-d="'+d[0]+'">'+(has?'':LOCK)+'<span class="fdi"><img src="'+dSrc(d[0])+'" alt="" loading="lazy" decoding="async"></span><b>'+d[1]+'</b>'+(has?'<span class="fdo">Olingan ✓</span>':'<span class="fdp"><i>★</i>'+d[2]+'</span>')+'</button>';}
-function renderShop(){var own=shopGet().own,h='',n=0;
- DC.forEach(function(d){if(SHT==='pro'?!!d[3]:!d[3]){h+=dTile(d,own);n++;}});
- $('fkB').innerHTML='<div class="fkst"><button type="button" data-st="dec" class="'+(SHT==='dec'?'on':'')+'">Dekor</button><button type="button" data-st="pro" class="'+(SHT==='pro'?'on':'')+'">Pro only</button></div>'
-  +'<p class="fkhint">Fokus qilganingiz sari yulduz yig’iladi: 1 daqiqa = 1 yulduz. Yulduzlarga bog’ uchun dekor sotib oling.</p>'
-  +'<div class="fkgh"><b>'+(SHT==='pro'?'Pro only':'Dekor')+'</b><small>'+n+' ta</small></div><div class="fkgr">'+h+'</div>';
+function owns(k){return shopGet().own.indexOf(k)>=0;}
+window.shopOwns=owns;
+function shopInit(){var s=shopGet(),ch=false,L=['c:h1','i:0','c:'+sel()];if(window.ndIslX){try{L.push('i:'+window.ndIslX.cur());}catch(e){}}
+ L.forEach(function(k){if(s.own.indexOf(k)<0){s.own.push(k);ch=true;}});if(ch)shopSave(s);}
+function itemFind(k){var X=window.ndIslX,i,d;
+ if(k.slice(0,2)==='c:'){i=+k.slice(3)-1;if(!(i>=0&&i<COS.length))return null;return{k:k,kind:'c',id:k.slice(2),name:'Qalb · '+COS[i],price:OP[i],img:cSrc(k.slice(2)),big:cSrc(k.slice(2)),cls:''};}
+ if(k.slice(0,2)==='i:'){i=+k.slice(2);if(!X||!(i>=0&&i<X.list.length))return null;return{k:k,kind:'i',id:i,name:X.list[i][1],price:IP[i]||0,img:IMG+'islands/'+X.list[i][0]+'-s.webp',big:IMG+'islands/'+X.list[i][0]+'.webp',cls:' dec'};}
+ d=dcFind(k);return d?{k:k,kind:'d',id:k,name:d[1],price:d[2],img:dSrc(k),big:dSrc(k),cls:' dec'}:null;}
+function tile2(it,own){var has=own.indexOf(it.k)>=0;
+ return'<button type="button" class="fkd'+(has?' ok':' lk')+'" data-d="'+it.k+'">'+(has?'':LOCK)+'<span class="fdi"><img src="'+it.img+'" alt="" decoding="async"></span><b>'+it.name+'</b>'+(has?'<span class="fdo">Olingan ✓</span>':'<span class="fdp"><i>★</i>'+it.price+'</span>')+'</button>';}
+function dTile(d,own){return tile2(itemFind(d[0]),own);}
+var STABS=[['out','Kiyimlar'],['isl','Orollar'],['dec','Dekor'],['pro','Faqat Pro']],
+ SHINT={out:'Qalb personajiga yangi kiyimlar sotib oling.',isl:'Fokus orollarini yulduzlarga sotib oling.',dec:'Yulduzlarga bog’ uchun dekor sotib oling.',pro:'Bog’ uchun maxsus dekorlar.'};
+function renderShop(){var own=shopGet().own,h='',n=0,X=window.ndIslX,i;
+ if(SHT==='out'){for(i=1;i<=COS.length;i++){h+=tile2(itemFind('c:h'+i),own);n++;}}
+ else if(SHT==='isl'){if(X)for(i=0;i<X.list.length;i++){h+=tile2(itemFind('i:'+i),own);n++;}}
+ else DC.forEach(function(d){if(SHT==='pro'?!!d[3]:!d[3]){h+=dTile(d,own);n++;}});
+ $('fkB').innerHTML='<div class="fkst">'+STABS.map(function(t){return'<button type="button" data-st="'+t[0]+'" class="'+(SHT===t[0]?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div>'
+  +'<p class="fkhint">Fokus qilganingiz sari yulduz yig’iladi: 1 daqiqa = 1 yulduz. '+SHINT[SHT]+'</p>'
+  +'<div class="fkgh"><b>'+STABS.filter(function(t){return t[0]===SHT;})[0][1]+'</b><small>'+n+' ta</small></div><div class="fkgr">'+h+'</div>';
  var c=$('fkC');c.innerHTML='<i>★</i> '+bal();c.hidden=false;}
-function shopDetail(id){var d=dcFind(id);if(!d)return;var has=shopGet().own.indexOf(id)>=0,b=bal(),can=b>=d[2],o=document.createElement('div');
+function shopDetail(k,after){var it=itemFind(k);if(!it)return;var has=owns(k),b=bal(),can=b>=it.price,o=document.createElement('div'),use=it.kind==='c'?'Kiyish':'Tanlash';
  o.className='ndmo fkmo';
- o.innerHTML='<div class="ndmc"><img class="fkbig dec" src="'+dSrc(id)+'" alt=""><h3>'+d[1]+'</h3>'
-  +(has?'<p>Bu dekor sizniki.</p><button class="ndb" type="button">Yopish</button>'
-   :'<p><i style="font-style:normal;color:var(--gold)">★</i> '+d[2]+' yulduz</p><small>Sizda: '+b+' yulduz'+(can?'':' · yana '+(d[2]-b)+' kerak')+'</small>'
-    +'<button class="ndb" type="button" data-buy="'+id+'"'+(can?'':' disabled')+'>Sotib olish</button><button class="ndb gh" type="button">Yopish</button>')+'</div>';
+ o.innerHTML='<div class="ndmc"><img class="fkbig'+it.cls+'" src="'+it.big+'" alt=""><h3>'+it.name+'</h3>'
+  +(has?'<p>'+(it.kind==='c'?'Bu kiyim':it.kind==='i'?'Bu orol':'Bu dekor')+' sizniki.</p>'+(it.kind==='d'?'<button class="ndb" type="button">Yopish</button>':'<button class="ndb" type="button" data-use="1">'+use+'</button><button class="ndb gh" type="button">Yopish</button>')
+   :'<p><i style="font-style:normal;color:var(--gold)">★</i> '+it.price+' yulduz</p><small>Sizda: '+b+' yulduz'+(can?'':' · yana '+(it.price-b)+' kerak')+'</small>'
+    +'<button class="ndb" type="button" data-buy="'+k+'"'+(can?'':' disabled')+'>Sotib olish</button><button class="ndb gh" type="button">Yopish</button>')+'</div>';
  o.addEventListener('click',function(e){var bt=e.target.closest('button');
-  if(bt&&bt.hasAttribute('data-buy')&&!bt.disabled){var s=shopGet(),dd=dcFind(bt.getAttribute('data-buy'));if(dd&&s.own.indexOf(dd[0])<0&&bal()>=dd[2]){s.own.push(dd[0]);s.spent+=dd[2];shopSave(s);}o.remove();renderShop();return;}
+  if(bt&&bt.hasAttribute('data-buy')&&!bt.disabled){var s=shopGet(),dd=itemFind(bt.getAttribute('data-buy'));if(dd&&s.own.indexOf(dd.k)<0&&bal()>=dd.price){s.own.push(dd.k);s.spent+=dd.price;shopSave(s);}o.remove();if(after)after();return;}
+  if(bt&&bt.hasAttribute('data-use')){o.remove();if(it.kind==='c'){setChar(it.id);}else if(it.kind==='i'&&window.ndIsl){window.ndIsl(it.id);}if(after)after();return;}
   if(e.target===o||bt)o.remove();});
  document.body.appendChild(o);}
+window.shopGate=function(kind,id){var k=kind+':'+id;if(owns(k))return true;shopDetail(k,function(){if(kind==='i'&&window.ndIsl)window.ndIsl(id);});return false;};
 /* --- ochish / yopish --- */
 function show(t,fn){$('fkT').textContent=t;fn();var o=$('fkO');o.hidden=false;o.scrollTop=0;}
 window.fkBadges=function(){show('Nishonlar',renderBadges);};
@@ -4141,13 +4167,14 @@ window.fkClose=function(){var o=$('fkO');if(o)o.hidden=true;var m=document.query
 window.fkBackHook=function(){var m=document.querySelector('.fkmo');if(m){m.remove();return true;}var o=$('fkO');if(o&&!o.hidden){o.hidden=true;return true;}return false;};
 $('fkB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-t')){var tid=b.getAttribute('data-t'),tt=thFind(tid);if(!tt||thOpen(tt))setTheme(tid);else thDetail(tid);}
- else if(b.hasAttribute('data-st')){SHT=b.getAttribute('data-st');renderShop();}else if(b.hasAttribute('data-d'))shopDetail(b.getAttribute('data-d'));
- else if(b.hasAttribute('data-c'))setChar(b.getAttribute('data-c'));
+ else if(b.hasAttribute('data-st')){SHT=b.getAttribute('data-st');renderShop();}else if(b.hasAttribute('data-d'))shopDetail(b.getAttribute('data-d'),renderShop);
+ else if(b.hasAttribute('data-c')){var cc=b.getAttribute('data-c');if(owns('c:'+cc))setChar(cc);else shopDetail('c:'+cc,function(){setChar(cc);renderChars();});}
  else if(b.hasAttribute('data-s'))detail(b.getAttribute('data-s'),+b.getAttribute('data-i'));});
 /* --- Fokus tabida tepa panel tugmalari almashadi --- */
 function tabCls(){try{document.body.classList.toggle('fkTab',window.TAB==='focus');if(window.TAB!=='focus')window.fkClose();}catch(e){}}
 var _pn=window.paintNav;
 if(typeof _pn==='function')window.paintNav=function(){var r=_pn.apply(this,arguments);tabCls();setTimeout(apply,0);return r;};
+shopInit();
 tabCls();paintBtn();apply();
 })();
 </script>
