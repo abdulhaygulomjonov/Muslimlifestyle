@@ -1,7 +1,7 @@
 /* MuslimLifestyle service worker — safer offline + cache policy */
 'use strict';
 
-const CACHE_VERSION = 'ml-v12';
+const CACHE_VERSION = 'ml-v13';
 const PRECACHE = [
   './',
   './index.html',
@@ -132,6 +132,7 @@ const PRECACHE = [
   './assets/img/trees/sidra-9.webp',
   './assets/img/trees/sidra-10.webp',
   './assets/js/block-01.js',
+  './assets/img/tk-hero.webp',
   './assets/js/block-02.js',
   './assets/js/block-03.js',
   './assets/js/block-04.js',
