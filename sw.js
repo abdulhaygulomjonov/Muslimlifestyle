@@ -1,7 +1,7 @@
 /* MuslimLifestyle service worker — safer offline + cache policy */
 'use strict';
 
-const CACHE_VERSION = 'ml-v24';
+const CACHE_VERSION = 'ml-v25';
 const PRECACHE = [
   './',
   './index.html',
@@ -292,6 +292,12 @@ self.addEventListener('fetch', event => {
 
   // HTML/navigation must be fresh online, but remain available offline.
   if (request.mode === 'navigate' || request.destination === 'document') {
+    event.respondWith(networkFirst(request));
+    return;
+  }
+
+  // JS/CSS: avoid serving stale code (old design flash) — network first, cache as offline fallback.
+  if (request.destination === 'script' || request.destination === 'style' || /\.(?:js|css)$/i.test(url.pathname)) {
     event.respondWith(networkFirst(request));
     return;
   }
