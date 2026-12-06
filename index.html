@@ -613,6 +613,7 @@ input[type=range]{width:100%;height:30px;padding:0;border:0;background:none;acce
   <button class="ib" id="tbSrch" onclick="tbSearch()" aria-label="Qidirish"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
   <button class="ib tbhide" id="hmTopBtn" onclick="hmOpen()" aria-label="Launcher"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M9.5 21v-6h5v6"/></svg></button>
   <button class="ib tbhide" id="calSecretBtn" onclick="openCal()" aria-label="Hijriy/Milodiy taqvim"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+  <button class="ib fkOnly" id="fkShopBtn" onclick="fkShop()" aria-label="Do’kon"><svg viewBox="0 0 24 24"><path d="M3 4.5h2.3l1.7 9.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L20 8H6.2" style="fill:none"/><circle cx="9.3" cy="19" r="1.3"/><circle cx="16.7" cy="19" r="1.3"/></svg></button>
   <button class="ib fkOnly" id="fkTrophyBtn" onclick="fkBadges()" aria-label="Nishonlar"><svg viewBox="0 0 24 24"><path d="M7.5 3.5h9v6.2a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.5H4.8a.8.8 0 0 0-.8.9c.2 2.4 1.7 4 4.1 4.4M16.5 5.5h2.7a.8.8 0 0 1 .8.9c-.2 2.4-1.7 4-4.1 4.4" style="fill:none"/><path d="M12 14.2v3.3" style="fill:none"/><path d="M8.3 20.5h7.4M9.3 17.5h5.4v3H9.3z"/></svg></button>
   <button class="ib fkOnly" id="fkCharBtn" onclick="fkChars()" aria-label="Personajni almashtirish"><img class="fkth" id="fkCharImg" alt=""></button>
  </div>
@@ -3983,6 +3984,23 @@ body.fkTab #hmTopBtn,body.fkTab #calSecretBtn{display:none!important}
 .fkt.on{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac) inset;background:color-mix(in srgb,var(--ac) 10%,var(--card))}
 .fkt.on b::after{content:" ✓";color:var(--ac)}
 .fkmo .fksbig{width:96px;height:96px;border-radius:50%;margin:6px auto 12px;display:block}
+.fkst{display:flex;gap:4px;background:var(--bd);border-radius:99px;padding:4px;margin:12px 0 4px}
+.fkst button{flex:1;border:0;background:transparent;color:var(--mu);font-weight:700;font-size:14.5px;padding:10px 8px;border-radius:99px;min-height:0}
+.fkst button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.fkd{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px 10px;border-radius:18px;border:1px solid var(--bd);background:var(--card);color:var(--tx);text-align:center;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+.fkd:active{transform:scale(.97)}
+.fkd .fdi{display:grid;place-items:center;width:100%;aspect-ratio:1}
+.fkd .fdi img{max-width:88%;max-height:88%;object-fit:contain;display:block}
+.fkd.lk .fdi img{filter:saturate(.5);opacity:.62}
+.fkd b{font-size:12.5px;line-height:1.15;font-weight:700}
+.fkd .fdp{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;background:color-mix(in srgb,var(--gold) 26%,var(--card));padding:3px 9px;border-radius:8px}
+.fkd .fdp i,.fkcnt i{font-style:normal;color:var(--gold)}
+.fkd .fdl{position:absolute;top:8px;right:8px;width:15px;height:15px;opacity:.5;fill:currentColor}
+.fkd.ok{border-color:var(--ac)}
+.fkd .fdo{font-size:12px;color:var(--ac);font-weight:800}
+.fkmo .fkbig.dec{width:170px;height:170px}
+.ndb.gh{background:transparent;color:var(--mu);margin-top:2px}
+.ndb[disabled]{opacity:.45}
 
 /* tanlangan personaj orolda (turgan holda, suvda) */
 .qr.cs .ql{display:none}
@@ -4027,7 +4045,7 @@ function paintBtn(){var im=$('fkCharImg');if(im)im.src=cSrc(sel());}
 /* --- orolda ko'rinadigan personaj --- */
 function apply(){var c=sel();Array.prototype.forEach.call(document.querySelectorAll('.qr'),function(q){var b=q.querySelector('.qb');if(!b)return;
  if(!b.getAttribute('data-o'))b.setAttribute('data-o',b.getAttribute('src')||'');
- q.classList.add('cs');b.src=sSrc(c);b.alt=cName(c);});}
+ q.classList.add('cs');b.src=sSrc(c);b.alt=cName(c);});var th=document.querySelector('#tkHero img.tkhi');if(th)th.src=IMG+'poses/'+c+'-4.webp';}
 var _qs=window.qScene;
 if(typeof _qs==='function')window.qScene=function(){var h=_qs.apply(this,arguments),c=sel();
  return h.replace('<div class="qr" ','<div class="qr cs" ').replace(/(<img class="qb" src=")[^"]*(" alt=")[^"]*/,'$1'+sSrc(c)+'$2'+cName(c));};
@@ -4084,14 +4102,46 @@ function renderChars(){var cur=sel(),h='',i;
  $('fkC').hidden=true;}
 function setChar(c){try{localStorage.setItem(CK,c);}catch(e){}paintBtn();apply();
  Array.prototype.forEach.call($('fkB').querySelectorAll('.fkc'),function(t){t.classList.toggle('on',t.getAttribute('data-c')===c);});}
+/* --- do’kon: bog’ dekorlari (yulduz = 1 daqiqa fokus) --- */
+var SK='nd-shop',SHT='dec';
+var DC=[['d01','Kumgan',400],['d02','Anor savati',400],['d03','Lola gulzori',450],['d04','Kosa va xurmo',450],['d05','Choynak va piyolalar',500],['d06','Rishton guldoni',500],['d07','Fonus',550],['d08','Qush sadaqasi',550],['d09','Uxlayotgan mushuk',600],
+ ['d10','Sabil',650],['d11','Rehal va kitob',700],['d12','Janamoz',700],['d13','Chigir',750],['d14','Uzum shiyponi',800],['d15','Yog’och ko’prik',800],['d16','Tandir',850],['d17','Samovar',850],['d18','Astrolyabiya',900],['d19','Dasturxon',900],['d20','Hamak',950],
+ ['d21','Hovuz va favvora',1000],['d22','Ganch darvoza',1100],['d23','Hilol va yulduz',1200],['d24','Tapchan',1300],['d25','Gumbazli ayvon',1500],['d26','Nur favvorasi',2000,1],['d27','Tovus',2500,1]];
+function dcFind(id){for(var i=0;i<DC.length;i++)if(DC[i][0]===id)return DC[i];return null;}
+function dSrc(id){return IMG+'decor/'+id+'.webp';}
+function shopGet(){var o={own:[],spent:0};try{var j=JSON.parse(localStorage.getItem(SK)||'{}');if(j.own&&j.own.length)o.own=j.own;o.spent=+j.spent||0;}catch(e){}return o;}
+function shopSave(o){try{localStorage.setItem(SK,JSON.stringify(o));}catch(e){}}
+function earned(){var m=0;try{(JSON.parse(localStorage.getItem('nd-v1')||'{}').ses||[]).forEach(function(s){m+=+s.m||0;});}catch(e){}return Math.floor(m);}
+function bal(){return Math.max(0,earned()-shopGet().spent);}
+var LOCK='<svg class="fdl" viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
+function dTile(d,own){var has=own.indexOf(d[0])>=0;
+ return'<button type="button" class="fkd'+(has?' ok':' lk')+'" data-d="'+d[0]+'">'+(has?'':LOCK)+'<span class="fdi"><img src="'+dSrc(d[0])+'" alt="" loading="lazy" decoding="async"></span><b>'+d[1]+'</b>'+(has?'<span class="fdo">Olingan ✓</span>':'<span class="fdp"><i>★</i>'+d[2]+'</span>')+'</button>';}
+function renderShop(){var own=shopGet().own,h='',n=0;
+ DC.forEach(function(d){if(SHT==='pro'?!!d[3]:!d[3]){h+=dTile(d,own);n++;}});
+ $('fkB').innerHTML='<div class="fkst"><button type="button" data-st="dec" class="'+(SHT==='dec'?'on':'')+'">Dekor</button><button type="button" data-st="pro" class="'+(SHT==='pro'?'on':'')+'">Pro only</button></div>'
+  +'<p class="fkhint">Fokus qilganingiz sari yulduz yig’iladi: 1 daqiqa = 1 yulduz. Yulduzlarga bog’ uchun dekor sotib oling.</p>'
+  +'<div class="fkgh"><b>'+(SHT==='pro'?'Pro only':'Dekor')+'</b><small>'+n+' ta</small></div><div class="fkgr">'+h+'</div>';
+ var c=$('fkC');c.innerHTML='<i>★</i> '+bal();c.hidden=false;}
+function shopDetail(id){var d=dcFind(id);if(!d)return;var has=shopGet().own.indexOf(id)>=0,b=bal(),can=b>=d[2],o=document.createElement('div');
+ o.className='ndmo fkmo';
+ o.innerHTML='<div class="ndmc"><img class="fkbig dec" src="'+dSrc(id)+'" alt=""><h3>'+d[1]+'</h3>'
+  +(has?'<p>Bu dekor sizniki.</p><button class="ndb" type="button">Yopish</button>'
+   :'<p><i style="font-style:normal;color:var(--gold)">★</i> '+d[2]+' yulduz</p><small>Sizda: '+b+' yulduz'+(can?'':' · yana '+(d[2]-b)+' kerak')+'</small>'
+    +'<button class="ndb" type="button" data-buy="'+id+'"'+(can?'':' disabled')+'>Sotib olish</button><button class="ndb gh" type="button">Yopish</button>')+'</div>';
+ o.addEventListener('click',function(e){var bt=e.target.closest('button');
+  if(bt&&bt.hasAttribute('data-buy')&&!bt.disabled){var s=shopGet(),dd=dcFind(bt.getAttribute('data-buy'));if(dd&&s.own.indexOf(dd[0])<0&&bal()>=dd[2]){s.own.push(dd[0]);s.spent+=dd[2];shopSave(s);}o.remove();renderShop();return;}
+  if(e.target===o||bt)o.remove();});
+ document.body.appendChild(o);}
 /* --- ochish / yopish --- */
 function show(t,fn){$('fkT').textContent=t;fn();var o=$('fkO');o.hidden=false;o.scrollTop=0;}
 window.fkBadges=function(){show('Nishonlar',renderBadges);};
 window.fkChars=function(){show('Personaj tanlash',renderChars);};
+window.fkShop=function(){show('Do’kon',renderShop);};
 window.fkClose=function(){var o=$('fkO');if(o)o.hidden=true;var m=document.querySelectorAll('.fkmo');for(var i=0;i<m.length;i++)m[i].remove();};
 window.fkBackHook=function(){var m=document.querySelector('.fkmo');if(m){m.remove();return true;}var o=$('fkO');if(o&&!o.hidden){o.hidden=true;return true;}return false;};
 $('fkB').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-t')){var tid=b.getAttribute('data-t'),tt=thFind(tid);if(!tt||thOpen(tt))setTheme(tid);else thDetail(tid);}
+ else if(b.hasAttribute('data-st')){SHT=b.getAttribute('data-st');renderShop();}else if(b.hasAttribute('data-d'))shopDetail(b.getAttribute('data-d'));
  else if(b.hasAttribute('data-c'))setChar(b.getAttribute('data-c'));
  else if(b.hasAttribute('data-s'))detail(b.getAttribute('data-s'),+b.getAttribute('data-i'));});
 /* --- Fokus tabida tepa panel tugmalari almashadi --- */
