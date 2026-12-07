@@ -29,6 +29,24 @@ jobs:
           kotlin.code.style=official
           org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8
           PROP
+          cat > app/src/main/res/values/app_strings.xml <<'STR'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="blk_service_label">Muslim lifestyle bloklash</string>
+          </resources>
+          STR
+          pip install pillow -q
+          python3 - <<'PYICON'
+          import os
+          from PIL import Image
+          R = 'app/src/main/res'
+          src = os.path.join(os.environ['GITHUB_WORKSPACE'], 'icon-512.png')
+          for n, sz in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
+              d = R + '/mipmap-' + n
+              os.makedirs(d, exist_ok=True)
+              Image.open(src).convert('RGBA').resize((sz, sz), Image.LANCZOS).save(d + '/ic_launcher.png')
+          PYICON
+          sed -i 's|android:allowBackup="false"|android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"|' app/src/main/AndroidManifest.xml
           cat > app/proguard-rules.pro <<'PRO'
           -keep class uz.sanalar.app.** { *; }
           -keep class androidx.room.** { *; }
