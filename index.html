@@ -521,7 +521,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer
 .lkbg,.lkdim{position:fixed;inset:0;pointer-events:none}
 .lkbg{background-repeat:no-repeat;will-change:transform}
 .lock>.lk{position:relative;z-index:1}
-.lk{max-width:360px;padding:34px 26px 24px;border-radius:28px;gap:14px;text-align:center;color:#F1DFCB;background:rgba(12,18,30,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(241,223,203,.10);box-shadow:0 20px 50px rgba(80,48,29,.45)}
+.lk{max-width:360px;padding:34px 26px 24px;border-radius:28px;gap:14px;text-align:center;color:#F1DFCB;background:rgba(12,18,30,.90);border:1px solid rgba(241,223,203,.10);box-shadow:0 20px 50px rgba(80,48,29,.45)}
 .lk h2{font-size:25px;font-weight:700;letter-spacing:-.01em;color:#FFF9F0}
 .lk p{font-size:15px;line-height:1.45;color:rgba(241,223,203,.62)}
 .lkic{width:34px;height:34px;margin:0 auto 6px;fill:none;stroke:rgba(241,223,203,.85);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -535,7 +535,7 @@ select{-webkit-appearance:none;appearance:none;padding-right:44px;cursor:pointer
 .lk .err{text-align:center;color:#ff9b8c}
 .lkpv{position:relative;width:176px;aspect-ratio:9/17;border-radius:26px;overflow:hidden;margin:2px auto 4px;border:1px solid var(--bd);display:grid;place-items:center}
 .lkpv .lkbg,.lkpv .lkdim{position:absolute}
-.lkpv .lkc{position:relative;z-index:1;width:78%;padding:14px 10px 12px;border-radius:18px;background:rgba(10,24,18,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(241,223,203,.12);display:flex;flex-direction:column;align-items:center;gap:7px}
+.lkpv .lkc{position:relative;z-index:1;width:78%;padding:14px 10px 12px;border-radius:18px;background:rgba(10,24,18,.90);border:1px solid rgba(241,223,203,.12);display:flex;flex-direction:column;align-items:center;gap:7px}
 .lkpv .lkc .ic{width:11px;height:13px;border:1.5px solid rgba(241,223,203,.85);border-radius:3px}
 .lkpv .lkc .l1{width:70%;height:6px;border-radius:4px;background:#FFF9F0}
 .lkpv .lkc .l2{width:50%;height:4px;border-radius:4px;background:rgba(241,223,203,.5)}
@@ -1391,7 +1391,7 @@ html.pgOn .lock{display:none!important}
 @media (prefers-reduced-motion:reduce){.lock.bio .lkfpbig,.lkdots.bad{animation:none}}
 .lock.bio .lkic,.lock.bio .lkdots,.lock.bio .lkpad,.lock.bio #lkR,.lock.leg .lkdots,.lock.leg .lkpad{display:none}
 .lock .lkcorner{display:none}
-.lock.bio .lkcorner{display:block;position:fixed;z-index:3;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));padding:13px 22px;min-height:0;border-radius:26px;font-size:16px;font-weight:600;color:var(--k-tx);background:var(--k-pill);border:1px solid var(--k-ln);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lock.bio .lkcorner{display:block;position:fixed;z-index:3;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));padding:13px 22px;min-height:0;border-radius:26px;font-size:16px;font-weight:600;color:var(--k-tx);background:var(--k-pill);border:1px solid var(--k-ln);box-shadow:none}
 </style>
 <div class="mdl" id="mdl" hidden onclick="if(event.target===this)mclose()"><div class="mc" id="mdc"></div></div>
 <style id="cmf">
@@ -2910,7 +2910,7 @@ body #hmO.hmImg .hmt i{background-color:rgba(80,48,29,.28);color:#FFF9F0;border-
 #hmL .hmGr::-webkit-scrollbar{display:none}
 .hmgw{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
 body #hmO .hmgc{width:100%;aspect-ratio:1;box-sizing:border-box;border-radius:30px;padding:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;background:var(--card);border:1px solid var(--wbd,var(--bd));box-shadow:var(--wsh)}
-body #hmO.hmImg .hmgc{background:rgba(241,223,203,.22);border-color:rgba(241,223,203,.3);box-shadow:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body #hmO.hmImg .hmgc{background:rgba(241,223,203,.36);border-color:rgba(241,223,203,.3);box-shadow:none}
 body #hmO .hmg{min-width:0;min-height:0;display:grid;place-items:center;border-radius:18px}
 body #hmO .hmg:active{background:rgba(241,223,203,.18)}
 body #hmO .hmg i{width:100%;max-width:48px;aspect-ratio:1}
@@ -3535,8 +3535,7 @@ body{background:
 .view button:not(.app):not(.ib){font-family:var(--font)}
 </style><style id="hadisCal">/* ===== Bosh sahifa: hadis kartasi ===== */
 .hero.img .hdth{position:relative;margin:0;padding:11px 16px 9px;text-align:center;border-radius:20px;
- background:linear-gradient(160deg,rgba(52,64,76,.62),rgba(12,18,30,.5));
- -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+ background:linear-gradient(160deg,rgba(52,64,76,.86),rgba(12,18,30,.78));
  border:1.5px solid rgba(240,200,110,.85);
  box-shadow:0 6px 22px rgba(80,48,29,.28),inset 0 0 0 4px rgba(52,64,76,.0),inset 0 0 0 5px rgba(240,200,110,.28);text-shadow:none}
 .hero.img .hdth .hc{position:absolute;width:14px;height:14px;border:2px solid #f0c86e;pointer-events:none}
