@@ -1,82 +1,72 @@
 name: APK yigish
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+
 permissions:
   contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Loyihani arxivdan ochish
+        run: |
+          if [ ! -f MuslimLifestyleNative/settings.gradle.kts ] && [ -f MuslimLifestyleNative-step7.zip ]; then
+            unzip -oq MuslimLifestyleNative-step7.zip
+          fi
+          if [ -f debug.keystore ]; then
+            cp debug.keystore MuslimLifestyleNative/app/debug.keystore
+          fi
+          keytool -list -v -keystore MuslimLifestyleNative/app/debug.keystore -storepass android | grep -i "alias\|SHA1"
+
+      - name: versionCode oshirish
+        run: |
+          sed -i "s/versionCode = [0-9]*/versionCode = ${{ github.run_number }}/" MuslimLifestyleNative/app/build.gradle.kts
+          grep versionCode MuslimLifestyleNative/app/build.gradle.kts
+
+      - name: Gradle sozlash
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
-      - name: Native loyihani ochish
+          gradle-version: '8.10.2'
+
+      - name: Unit testlar va Release APK yigish
+        working-directory: MuslimLifestyleNative
         run: |
-          unzip -q MuslimLifestyleNative*.zip -d src
-          cd src/MuslimLifestyleNative
-          sed -i 's/id = "kotlin.android"/id = "org.jetbrains.kotlin.android"/' gradle/libs.versions.toml
-          sed -i '/include(":benchmark")/d' settings.gradle.kts
-          cat > gradle.properties <<'PROP'
-          android.useAndroidX=true
-          android.nonTransitiveRClass=true
-          kotlin.code.style=official
-          org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8
-          PROP
-          cat > app/src/main/res/values/app_strings.xml <<'STR'
-          <?xml version="1.0" encoding="utf-8"?>
-          <resources>
-              <string name="blk_service_label">Muslim lifestyle bloklash</string>
-          </resources>
-          STR
-          pip install pillow -q
-          python3 - <<'PYICON'
-          import os
-          from PIL import Image
-          R = 'app/src/main/res'
-          src = os.path.join(os.environ['GITHUB_WORKSPACE'], 'icon-512.png')
-          for n, sz in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
-              d = R + '/mipmap-' + n
-              os.makedirs(d, exist_ok=True)
-              Image.open(src).convert('RGBA').resize((sz, sz), Image.LANCZOS).save(d + '/ic_launcher.png')
-          PYICON
-          sed -i 's|android:allowBackup="false"|android:allowBackup="false" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"|' app/src/main/AndroidManifest.xml
-          cat > app/proguard-rules.pro <<'PRO'
-          -keep class uz.sanalar.app.** { *; }
-          -keep class androidx.room.** { *; }
-          -dontwarn org.json.**
-          PRO
-      - name: Eski paket nomi va doimiy imzo
-        run: |
-          cd src/MuslimLifestyleNative
-          sed -i 's/applicationId = "[^"]*"/applicationId = "uz.madeena.app"/' app/build.gradle.kts
-          sed -i "s/versionCode = [0-9]*/versionCode = ${{ github.run_number }}/" app/build.gradle.kts
-          grep -E "applicationId|versionCode" app/build.gradle.kts
-          cp "$GITHUB_WORKSPACE/debug.keystore" app/debug.keystore
-          keytool -list -v -keystore app/debug.keystore -storepass android | grep -i "alias\|SHA1"
-      - name: APK yigish
-        working-directory: src/MuslimLifestyleNative
-        run: gradle :app:assembleDebug --no-daemon
+          gradle :app:testDebugUnitTest --no-daemon
+          gradle :app:assembleRelease --no-daemon
+
       - name: Imzoni tekshirish
         run: |
           AS=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
-          $AS verify --print-certs src/MuslimLifestyleNative/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA-1"
+          $AS verify --print-certs MuslimLifestyleNative/app/build/outputs/apk/release/app-release.apk | grep -i "SHA-1"
+
       - name: Releasega yuklash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp src/MuslimLifestyleNative/app/build/outputs/apk/debug/app-debug.apk sanalar.apk
+          cp MuslimLifestyleNative/app/build/outputs/apk/release/app-release.apk sanalar.apk
           TAG="build-${{ github.run_number }}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" sanalar.apk --clobber
           else
             gh release create "$TAG" sanalar.apk \
               --title "Build #${{ github.run_number }}" \
-              --notes "APK (versionCode ${{ github.run_number }})"
+              --notes "Native Kotlin/Compose APK (versionCode ${{ github.run_number }})"
           fi
+
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: sanalar-apk
+          path: MuslimLifestyleNative/app/build/outputs/apk/release/app-release.apk
+          retention-days: 1
