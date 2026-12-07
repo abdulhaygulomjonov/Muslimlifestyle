@@ -23,6 +23,12 @@ jobs:
           cd src/MuslimLifestyleNative
           sed -i 's/id = "kotlin.android"/id = "org.jetbrains.kotlin.android"/' gradle/libs.versions.toml
           sed -i '/include(":benchmark")/d' settings.gradle.kts
+          cat > gradle.properties <<'PROP'
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          kotlin.code.style=official
+          org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8
+          PROP
           cat > app/proguard-rules.pro <<'PRO'
           -keep class uz.sanalar.app.** { *; }
           -keep class androidx.room.** { *; }
